@@ -29,6 +29,14 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Coverage measures how much of an application its tests run. This project is the tests, so there is
+         nothing to cover: the quality gate's coverage condition is left out instead of failing on 0%. -->
+    <SonarQubeSetting Include="sonar.coverage.exclusions">
+      <Value>**/*</Value>
+    </SonarQubeSetting>
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
     <None Update="reqnroll.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
