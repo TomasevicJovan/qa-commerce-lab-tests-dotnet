@@ -8,6 +8,9 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <UserSecretsId>qa-commerce-lab-tests-dotnet</UserSecretsId>
     <RootNamespace>QaCommerceLab.Tests</RootNamespace>
+    <!-- The whole project is test automation. SonarQube Cloud would otherwise treat it as test code
+         and check it with only a few rules; analysed as main code it gets the full rule set. -->
+    <SonarQubeTestProject>false</SonarQubeTestProject>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,6 +26,14 @@
     <PackageReference Include="Selenium.Support" Version="4.54.0" />
     <PackageReference Include="Selenium.WebDriver" Version="4.54.0" />
     <PackageReference Include="Shouldly" Version="4.3.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Coverage measures how much of an application its tests run. This project is the tests, so there is
+         nothing to cover: the quality gate's coverage condition is left out instead of failing on 0%. -->
+    <SonarQubeSetting Include="sonar.coverage.exclusions">
+      <Value>**/*</Value>
+    </SonarQubeSetting>
   </ItemGroup>
 
   <ItemGroup>
