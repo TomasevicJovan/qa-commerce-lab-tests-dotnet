@@ -1,6 +1,7 @@
 # qa-commerce-lab-tests-dotnet
 
 [![Tests](https://github.com/TomasevicJovan/qa-commerce-lab-tests-dotnet/actions/workflows/tests.yml/badge.svg)](https://github.com/TomasevicJovan/qa-commerce-lab-tests-dotnet/actions/workflows/tests.yml)
+[![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=TomasevicJovan_qa-commerce-lab-tests-dotnet&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=TomasevicJovan_qa-commerce-lab-tests-dotnet)
 
 BDD test automation in C# for **FORMA**, a practice online shop ([qa-commerce-lab](https://github.com/TomasevicJovan/qa-commerce-lab)): Selenium WebDriver, Reqnroll and NUnit on .NET 10.
 
@@ -119,6 +120,8 @@ CI always starts from fresh data.
 
 [`.github/workflows/tests.yml`](.github/workflows/tests.yml) runs on every push to `main`, on pull requests, nightly and manually. It starts the shop with Docker (all services and Kafka), builds, runs the scenarios with the demo account taken from repository secrets, uploads the HTML report and the test results, and publishes the report to GitHub Pages from `main`. A branch tests the shop branch with the same name, if one exists.
 
+A second job runs [SonarQube Cloud](https://sonarcloud.io/summary/new_code?id=TomasevicJovan_qa-commerce-lab-tests-dotnet) on every pull request and on `main`, with the SonarScanner for .NET around the build. The whole project is analysed as regular code (`SonarQubeTestProject=false`), so it is checked with the full rule set rather than the reduced one for test code. Coverage is left out of the quality gate, because this project is the tests: there is no application code here for it to measure.
+
 ## Tech stack
 
-.NET 10 · C# · Selenium WebDriver 4 · Reqnroll 3 · NUnit 4 · Shouldly · Bogus · Microsoft.Extensions.Configuration · GitHub Actions · GitHub Pages
+.NET 10 · C# · Selenium WebDriver 4 · Reqnroll 3 · NUnit 4 · Shouldly · Bogus · Microsoft.Extensions.Configuration · GitHub Actions · GitHub Pages · SonarQube Cloud
