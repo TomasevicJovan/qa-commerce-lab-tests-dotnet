@@ -32,7 +32,7 @@ public static class Catalog
     public static readonly ProductInfo PocketNotebook = new("p87", "Pocket Notebook 3-pack", "Stationery", 1_995);
     public static readonly ProductInfo TwistGrip = new("p88", "Twist Phone Grip", "Phones & Tablets", 1_295);
 
-    private static readonly IReadOnlyDictionary<string, ProductInfo> Named = typeof(Catalog)
+    private static readonly Dictionary<string, ProductInfo> Named = typeof(Catalog)
         .GetFields()
         .Where(f => f.FieldType == typeof(ProductInfo))
         .Select(f => (ProductInfo)f.GetValue(null)!)

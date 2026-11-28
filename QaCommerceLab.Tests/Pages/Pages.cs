@@ -56,7 +56,7 @@ public sealed class ProductListPage(Browser browser)
     {
         WaitForProducts();
         var cards = new List<CardFacts>(Grid.Facts());
-        while (browser.Read(() => browser.All(NextPage).FirstOrDefault() is { } next && next.GetAttribute("aria-disabled") != "true" && next.Enabled))
+        while (browser.Read(() => browser.All(NextPage) is [var next, ..] && next.GetAttribute("aria-disabled") != "true" && next.Enabled))
         {
             var indicator = browser.Text(PageIndicator);
             browser.Click(NextPage);
@@ -163,7 +163,7 @@ public sealed class OrderPage(Browser browser)
 
     /// <summary>Waits until the order has settled and the banner shows its final message.</summary>
     public void BannerShouldStartWith(string title) =>
-        browser.Eventually(() => Browser.Clean(browser.All(Banner).FirstOrDefault()?.Text), text => text?.StartsWith(title) == true, $"the order banner to start with \"{title}\"", Settings.Current.OrderTimeout);
+        browser.Eventually(() => browser.All(Banner) is [var banner, ..] ? Browser.Clean(banner.Text) : null, text => text?.StartsWith(title) == true, $"the order banner to start with \"{title}\"", Settings.Current.OrderTimeout);
 
     public string Fact(string label) => browser.Text(By.XPath($"//*[contains(@class,'order-facts')]//dt[normalize-space()={XPath.Literal(label)}]/following-sibling::dd[1]"));
 
